@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [FixtureKit vs Alternatives](FixtureKit-vs-Alternatives)
 - [Declaring Fixtures](Declaring-Fixtures)
 - [Using in RSpec](Using-Fixtures-in-RSpec)
 - [Using in Minitest](Using-Fixtures-in-Minitest)

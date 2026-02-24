@@ -5,15 +5,17 @@ FixtureKit speeds up test setup by caching fixture data as SQL and replaying it 
 ## Start Here
 
 1. Follow [Getting Started](Getting-Started) to run your first fixture end to end.
-2. Choose your framework:
+2. Compare options in [FixtureKit vs Alternatives](FixtureKit-vs-Alternatives).
+3. Choose your framework:
 - [Using Fixtures in RSpec](Using-Fixtures-in-RSpec)
 - [Using Fixtures in Minitest](Using-Fixtures-in-Minitest)
-3. Use [Declaring Fixtures](Declaring-Fixtures) for named vs anonymous fixture patterns.
-4. Use [Configuration and Adapters](Configuration-and-Adapters) for behavior tuning.
+4. Use [Declaring Fixtures](Declaring-Fixtures) for named vs anonymous fixture patterns.
+5. Use [Configuration and Adapters](Configuration-and-Adapters) for behavior tuning.
 
 ## Page Index
 
 - [Getting Started](Getting-Started)
+- [FixtureKit vs Alternatives](FixtureKit-vs-Alternatives)
 - [Declaring Fixtures](Declaring-Fixtures)
 - [Using Fixtures in RSpec](Using-Fixtures-in-RSpec)
 - [Using Fixtures in Minitest](Using-Fixtures-in-Minitest)
