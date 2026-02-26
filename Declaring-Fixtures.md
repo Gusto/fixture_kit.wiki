@@ -4,23 +4,34 @@ Fixture declarations can be named (file-backed), anonymous (inline block), or in
 
 ## Named Fixtures
 
-Declare with a name:
+Reference a fixture file by name. FixtureKit loads the corresponding `.rb` file from your configured `fixture_path`:
 
 ```ruby
-fixture "project_management"
-```
+RSpec.describe Project do
+  fixture "project_management"
 
-FixtureKit loads `project_management.rb` from your configured `fixture_path`.
+  it "loads the fixture data" do
+    expect(fixture.project).to be_present
+  end
+end
+```
 
 ## Anonymous Fixtures
 
-Declare inline in the test context:
+Define fixture data inline when you don't need a reusable file:
 
 ```ruby
-fixture do
-  owner = User.create!(name: "Alice")
-  project = Project.create!(name: "Roadmap", owner: owner)
-  expose(owner: owner, project: project)
+RSpec.describe User do
+  fixture do
+    owner = User.create!(name: "Alice")
+    project = Project.create!(name: "Roadmap", owner: owner)
+    expose(owner: owner, project: project)
+  end
+
+  it "exposes the created records" do
+    expect(fixture.owner.name).to eq("Alice")
+    expect(fixture.project.owner).to eq(fixture.owner)
+  end
 end
 ```
 
