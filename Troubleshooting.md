@@ -68,9 +68,9 @@ Use temporary logging:
 
 ```ruby
 FixtureKit.configure do |config|
-  config.on_cache_save { |cache| puts "save: #{cache.identifier}" }
-  config.on_cache_saved { |cache, duration| puts "saved: #{cache.identifier} in #{duration}" }
-  config.on_cache_mount { |cache| puts "mount: #{cache.identifier}" }
-  config.on_cache_mounted { |cache, duration| puts "mounted: #{cache.identifier} in #{duration}" }
+  config.on_cache_save { |event| puts "save: #{event.identifier} (#{event.path})" }
+  config.on_cache_saved { |event, duration| puts "saved: #{event.identifier} in #{duration}" }
+  config.on_cache_mount { |event| puts "mount: #{event.identifier}" }
+  config.on_cache_mounted { |event, duration| puts "mounted: #{event.identifier} in #{duration}" }
 end
 ```
