@@ -4,22 +4,24 @@ FixtureKit supports four callback events around cache save and cache mount.
 
 ## Registering Callbacks
 
+Callbacks receive a `FixtureKit::Cache` instance as the first argument, giving you access to `cache.identifier` (the String cache key) and `cache.path` (the full file path to the cache JSON).
+
 ```ruby
 FixtureKit.configure do |config|
-  config.on_cache_save do |identifier|
-    Rails.logger.info("saving #{identifier}")
+  config.on_cache_save do |cache|
+    Rails.logger.info("saving #{cache.identifier}")
   end
 
-  config.on_cache_saved do |identifier, duration|
-    Rails.logger.info("saved #{identifier} in #{duration.round(3)}s")
+  config.on_cache_saved do |cache, duration|
+    Rails.logger.info("saved #{cache.identifier} (#{cache.path}) in #{duration.round(3)}s")
   end
 
-  config.on_cache_mount do |identifier|
-    Rails.logger.info("mounting #{identifier}")
+  config.on_cache_mount do |cache|
+    Rails.logger.info("mounting #{cache.identifier}")
   end
 
-  config.on_cache_mounted do |identifier, duration|
-    Rails.logger.info("mounted #{identifier} in #{duration.round(3)}s")
+  config.on_cache_mounted do |cache, duration|
+    Rails.logger.info("mounted #{cache.identifier} in #{duration.round(3)}s")
   end
 end
 ```
@@ -28,7 +30,7 @@ end
 
 - You can register multiple callbacks per event.
 - Callbacks execute in registration order.
-- `identifier` is always a String cache identifier.
+- `cache` is a `FixtureKit::Cache` instance with `identifier`, `path`, and other state.
 - Duration values are elapsed seconds (`Float`) for post events.
 
 ## Event Semantics
