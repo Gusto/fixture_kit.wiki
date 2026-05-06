@@ -50,6 +50,30 @@ FixtureKit::InvalidFixtureDeclaration
 Checks:
 - Provide exactly one of name or block.
 
+## Foreign Key Violations
+
+Error:
+
+```text
+FixtureKit::Error: Foreign key violations found in cached fixture data.
+The cache may be stale relative to your current schema or fixture definitions.
+```
+
+Meaning: after replaying cached INSERTs, FixtureKit ran `connection.check_all_foreign_keys_valid!` and the database reported violations. Verification is gated by `ActiveRecord.verify_foreign_keys_for_fixtures` (default `true` since Rails 8.0 `load_defaults`) and supported on PostgreSQL and SQLite.
+
+Most likely causes:
+- Fixture cache was generated against an older schema; an FK column or referenced table has since changed.
+- A fixture definition references records that no longer exist after recent edits.
+
+Fix: clear the cache and let it regenerate.
+
+```bash
+rm -rf tmp/cache/fixture_kit
+bundle exec rspec
+```
+
+If you don't want this verification, set `ActiveRecord.verify_foreign_keys_for_fixtures = false` in your test config.
+
 ## Runner Started Twice
 
 Error:

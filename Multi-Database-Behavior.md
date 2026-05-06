@@ -1,14 +1,14 @@
 # Multi-Database Behavior
 
-FixtureKit stores restore SQL keyed by model class name and replays per model connection.
+FixtureKit stores restore SQL keyed by model class name and replays per model connection pool.
 
 ## Why This Works for Multi-DB
 
 At replay time, FixtureKit:
 
 1. Constantizes cached model names.
-2. Uses each model's `connection`.
-3. Groups SQL statements by connection.
+2. Groups statements by each model's `connection_pool` (the stable identity for a database, role-aware).
+3. Checks out a connection via `pool.with_connection` for the duration of the replay on that pool.
 4. Replays table clears + inserts inside that connection.
 
 This routes writes to the same database handlers used by those models (for example, `primary`, `analytics`, etc.).

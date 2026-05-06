@@ -5,6 +5,7 @@
 - [Using in RSpec](Using-Fixtures-in-RSpec)
 - [Using in Minitest](Using-Fixtures-in-Minitest)
 - [Configuration and Adapters](Configuration-and-Adapters)
+- [Coders](Coders)
 - [Cache Lifecycle and Performance](Cache-Lifecycle-and-Performance)
 - [Callback Hooks](Callback-Hooks)
 - [Anonymous Fixtures and Identifiers](Anonymous-Fixtures-and-Identifiers)

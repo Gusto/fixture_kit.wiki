@@ -20,6 +20,7 @@ FixtureKit speeds up test setup by caching fixture data as SQL and replaying it 
 - [Using Fixtures in RSpec](Using-Fixtures-in-RSpec)
 - [Using Fixtures in Minitest](Using-Fixtures-in-Minitest)
 - [Configuration and Adapters](Configuration-and-Adapters)
+- [Coders](Coders)
 - [Cache Lifecycle and Performance](Cache-Lifecycle-and-Performance)
 - [Callback Hooks](Callback-Hooks)
 - [Anonymous Fixtures and Identifiers](Anonymous-Fixtures-and-Identifiers)
