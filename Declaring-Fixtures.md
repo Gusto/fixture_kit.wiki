@@ -120,6 +120,16 @@ FixtureKit.define(extends: "company/base") do
 end
 ```
 
+To re-expose **all** of the parent's records at once, splat `parent` into `expose`. `parent` is a `Repository`, which responds to `to_hash`, so `**` forwards every parent record under its original name:
+
+```ruby
+FixtureKit.define(extends: "company/base") do
+  employee = User.create!(name: "Bob", company: parent.company, role: "employee")
+  # fixture.company and fixture.owner now work, plus fixture.employee:
+  expose(**parent, employee: employee)
+end
+```
+
 However, parent records **are** present in the database and can be reached through associations (e.g., `fixture.employee.company`).
 
 ### Circular inheritance
